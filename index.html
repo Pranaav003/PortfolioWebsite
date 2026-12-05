@@ -57,9 +57,66 @@
   ]
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/inter.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/fonts/inter.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/fonts/inter.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/jetbrains-mono.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/fonts/jetbrains-mono.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/newsreader.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/fonts/newsreader.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
 <script>
   // Apply saved theme before paint to avoid a flash.
   try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
@@ -72,7 +129,7 @@
     --border-strong: #34343a;
     --text: #f2f0ea;
     --muted: #a3a3a8;
-    --faint: #6e6e74;
+    --faint: #828288;
     --accent: #f2f0ea;
     --serif: "Newsreader", Georgia, "Times New Roman", serif;
     --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -86,7 +143,7 @@
     --border-strong: #cfccc4;
     --text: #18181a;
     --muted: #55555b;
-    --faint: #8a8a90;
+    --faint: #6e6e74;
     --accent: #18181a;
     color-scheme: light;
   }
@@ -98,7 +155,7 @@
       --border-strong: #cfccc4;
       --text: #18181a;
       --muted: #55555b;
-      --faint: #8a8a90;
+      --faint: #6e6e74;
       --accent: #18181a;
       color-scheme: light;
     }
@@ -161,7 +218,7 @@
   }
   .fact { padding: 18px 18px 20px; border-left: 1px solid var(--border); }
   .fact:first-child { border-left: 0; padding-left: 0; }
-  .fact h3 { font-size: 22px; margin: 10px 0 4px; }
+  .fact h2 { font-size: 22px; margin: 10px 0 4px; }
   .fact .role { font-size: 13px; font-weight: 600; margin: 0 0 12px; }
   .fact p { font-size: 13px; color: var(--muted); margin: 0; line-height: 1.55; }
   .fact .stat { color: var(--text); font-weight: 500; }
@@ -267,19 +324,19 @@
       <div class="facts">
         <div class="fact">
           <div class="kicker">01 / Current</div>
-          <h3>IBM</h3>
+          <h2>IBM</h2>
           <p class="role">RAS Intern</p>
           <p>Building and shipping production software with IBM's engineering teams.</p>
         </div>
         <div class="fact">
           <div class="kicker">02 / Studying</div>
-          <h3>NYU Courant</h3>
+          <h2>NYU Courant</h2>
           <p class="role">M.S. Computer Science</p>
           <p><span class="stat">4.0 GPA</span><br>Expected May 2027</p>
         </div>
         <div class="fact">
           <div class="kicker">03 / Built</div>
-          <h3>ASL Translator</h3>
+          <h2>ASL Translator</h2>
           <p class="role">Real-time CV + NLP</p>
           <p><span class="stat">&lt;150 ms</span> inference latency<br><span class="stat">2</span> papers submitted (IEEE, JMAI)</p>
         </div>
